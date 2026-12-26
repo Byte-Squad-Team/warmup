@@ -2,9 +2,9 @@
 
 This document turns the approved design, the warm-up brief and the team's Figma template into buildable work: exact API contracts, a UI/UX specification, seven phases with exit criteria, and reference code for every file.
 
-**Starting point:** the `warmup` repository contained only a one-line `README.md`, so everything below is new. The only app files already in place are the Figma images in `frontend/src/assets/`. Files go at the repository root (the design's `todo-app/` folder is this repository).
+**Status:** the code in the appendices is now in the repository, so the build tasks in Phases 1 to 5 are done. What remains is the Railway setup and the live checks in every phase. If the code and an appendix ever differ, the code is right. Files are at the repository root (the design's `todo-app/` folder is this repository).
 
-**What has been checked:** the reference code in the appendices was run before it was written here. The 15 API tests pass on SQLite and PostgreSQL 16, and browser tests at 360, 375 and 1280 px wide cover sign-up, login, lists and items in the Figma-based UI. The Docker image build and the Railway deployment have **not** been run; Phase 1 proves both.
+**What has been checked:** the reference code in the appendices was run before it was written here. The 15 API tests pass on SQLite and PostgreSQL 16, and browser tests at 360, 375 and 1280 px wide cover sign-up, login, lists and items in the Figma-based UI. The Docker image was built and passed the same browser tests against PostgreSQL with secure cookies on. The Railway deployment has **not** been run.
 
 > **Deadline:** the design document gives 23 December 2026 as the submission date, which had passed when this was written on 26 December. Confirm the current deadline with the organisers.
 
@@ -1944,8 +1944,6 @@ httpx2==2.18.2
 ```
 
 ### `Dockerfile`
-
-Not yet built; Phase 1 verifies it.
 
 ```dockerfile
 FROM node:22-slim AS ui

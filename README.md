@@ -2,7 +2,7 @@
 
 A to-do list web app with user accounts. Sign up, create lists, add items and tick them off, and see the same lists on any device.
 
-> **Status:** design complete, app code not yet added. This repository currently holds the implementation document and the design images. The setup steps below work once the code from the document is in place.
+> **Status:** all required features are built and tested locally. Railway deployment is the next step.
 
 **Live URL:** not deployed yet
 

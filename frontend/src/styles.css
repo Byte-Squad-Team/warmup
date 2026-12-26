@@ -1,0 +1,130 @@
+/* Design tokens from the Figma file. Use these, never raw values, in the rules below. */
+:root {
+  --violet: #5f33e1;
+  --violet-pale: #ede8ff;
+  --bar: #eee9ff;
+  --ink: #24252c;
+  --muted: #6e6a7c;
+  --surface: #fff;
+  --error: #b3261e;
+  --todo-text: #005fb3; /* darker than Figma's #0087ff, for contrast */
+  --todo-bg: #e3f2ff;
+  --shadow: 0 4px 32px rgb(0 0 0 / 4%);
+  --glow: 0 12px 24px -8px rgb(95 51 225 / 45%);
+  --radius: 15px;
+  --margin: 22px;
+  --gap: 16px;
+}
+.pink { --accent: #f478b8; --tint: #ffe4f2; }
+.violet { --accent: #9260f4; --tint: #ede4ff; }
+.orange { --accent: #ff9142; --tint: #ffe6d4; }
+.yellow { --accent: #ffd12e; --tint: #fff6d4; }
+
+/* Base */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 14px/1.3 "Lexend Deca", system-ui, sans-serif; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("./assets/background.svg") center / cover; }
+h1, h2 { margin: 0; font-size: 19px; font-weight: 600; }
+h2 { display: flex; align-items: center; gap: 8px; margin: 24px 0 var(--gap); }
+strong { font-weight: 600; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: var(--violet); }
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: default; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+
+/* Layout */
+.screen { max-width: 760px; min-height: 100dvh; margin: 0 auto; padding: 28px var(--margin); }
+.with-bar { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+.stack { display: grid; gap: 24px; }
+.centre { text-align: center; color: var(--muted); }
+.error { margin: 0; color: var(--error); }
+main > .error { margin-bottom: var(--gap); }
+
+/* Shared controls */
+.primary { position: relative; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 20px; border-radius: 14px; background: var(--violet); box-shadow: var(--glow); color: #fff; font-size: 19px; font-weight: 600; text-decoration: none; }
+.primary img { position: absolute; right: 24px; transform: rotate(180deg); }
+.secondary, .text-button { display: inline-flex; align-items: center; min-height: 44px; border-radius: 9px; color: var(--violet); font-weight: 600; text-decoration: none; }
+.secondary { padding: 0 20px; background: var(--violet-pale); }
+.text-button { padding: 0 8px; }
+.text-button.danger { color: var(--error); }
+.icon-button { display: grid; place-items: center; width: 44px; height: 44px; }
+.card { border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.count { padding: 2px 6px; border-radius: 9px; background: var(--violet-pale); color: var(--violet); font-size: 11px; font-weight: 400; }
+.tile { display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--tint); }
+.ring { position: relative; display: grid; flex: none; place-items: center; font-size: 11px; }
+.ring svg { position: absolute; inset: 0; }
+.ring-track { stroke: var(--tint); }
+.ring-value { stroke: var(--accent); }
+.field { display: grid; gap: 2px; padding: 12px var(--gap); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.field:focus-within { outline: 2px solid var(--violet); }
+.field span { color: var(--muted); font-size: 11px; }
+.field input { width: 100%; min-width: 0; padding: 2px 0; border: 0; outline: 0; background: none; font-size: 16px; } /* 16px stops iOS zooming in */
+.screen-header { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; min-height: 44px; margin: -10px -10px 20px; }
+.screen-header h1 { overflow-wrap: anywhere; min-width: 0; text-align: center; }
+
+/* Welcome */
+body:has(.welcome)::before { content: none; } /* This screen draws its own glows */
+.welcome { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-top: 0; overflow: hidden; text-align: center; }
+.welcome h1 { font-size: 24px; }
+.welcome p { max-width: 280px; margin: 0; color: var(--muted); }
+.welcome .primary { width: 100%; max-width: 331px; }
+.art { position: relative; flex: none; width: 375px; height: 489px; margin: 0 calc(-1 * var(--margin)); }
+.art img { position: absolute; object-fit: contain; }
+.welcome > :not(.art) { position: relative; }
+@media (max-height: 780px) { .art { zoom: 0.72; } }
+
+/* Home */
+.greeting { display: flex; align-items: center; gap: var(--gap); margin-bottom: 24px; }
+.greeting div { min-width: 0; }
+.greeting strong { display: block; overflow: hidden; font-size: 19px; text-overflow: ellipsis; white-space: nowrap; }
+.avatar { display: grid; flex: none; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--violet); color: #fff; font-size: 19px; font-weight: 600; }
+.summary { --accent: var(--bar); --tint: #8764ff; display: flex; align-items: center; justify-content: space-between; gap: var(--gap); min-height: 146px; padding: 22px; padding-right: 48px; border-radius: 24px; background: var(--violet); color: #fff; }
+.summary p { margin: 0 0 var(--gap); }
+.summary .ring { font-size: 14px; }
+.carousel { display: flex; gap: var(--gap); margin: 0 calc(-1 * var(--margin)); padding: 0 var(--margin); overflow-x: auto; scrollbar-width: none; }
+.progress-card { display: flex; flex: none; flex-direction: column; justify-content: space-between; width: 202px; min-height: 116px; padding: 12px var(--gap) var(--gap); border-radius: 19px; background: var(--tint); color: var(--ink); text-decoration: none; }
+.progress-card strong { display: -webkit-box; overflow: hidden; font-weight: 400; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.progress-card .caption { display: flex; align-items: center; justify-content: space-between; font-size: 11px; }
+.progress-card .tile { width: 24px; height: 24px; border-radius: 7px; background: var(--surface); }
+.progress-card .tile img { width: 14px; height: 14px; }
+.track { height: 6px; border-radius: 3px; background: var(--surface); }
+.track span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.list-rows, .items { display: grid; gap: var(--gap); }
+.list-row { display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 12px var(--gap); color: var(--ink); text-decoration: none; }
+.list-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.list-text small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+.empty { display: grid; gap: var(--gap); padding: 24px; text-align: center; }
+.empty p { margin: 0; }
+
+/* List */
+.list-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: -12px 0 12px; }
+.item-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.item-form .field { flex: 1 1 180px; min-width: 0; }
+.item-form .error { flex-basis: 100%; }
+.chips { display: flex; gap: 12px; margin: 24px calc(-1 * var(--margin)) var(--gap); padding: 5px var(--margin); overflow-x: auto; scrollbar-width: none; }
+.chips button { position: relative; flex: none; height: 34px; padding: 0 24px; border-radius: 9px; background: var(--violet-pale); color: var(--violet); }
+.chips button::after { content: ""; position: absolute; inset: -5px 0; } /* 34px look, 44px tap area */
+.chips [aria-pressed="true"] { background: var(--violet); color: #fff; font-weight: 600; }
+.item { min-height: 94px; padding: 8px var(--gap); }
+.item label { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.item label span { min-width: 0; overflow-wrap: anywhere; }
+.item input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--violet); }
+.item-actions { display: flex; align-items: center; margin-right: -8px; }
+.badge { margin-right: auto; padding: 3px 8px; border-radius: 9px; background: var(--todo-bg); color: var(--todo-text); font-size: 11px; }
+.done label span { color: var(--muted); text-decoration: line-through; }
+.done .badge { background: var(--violet-pale); color: var(--violet); }
+
+/* Bottom bar */
+.bar { position: fixed; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: 1fr 56px 1fr; max-width: 760px; min-height: 56px; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); border-radius: 20px 20px 0 0; background: var(--bar); }
+.bar a, .bar button { display: grid; place-items: center; align-content: center; gap: 2px; min-height: 56px; padding: 0; color: var(--ink); font-size: 11px; text-decoration: none; }
+.bar .active { color: var(--violet); font-weight: 600; }
+.bar .add { align-self: start; justify-self: center; width: 44px; height: 44px; min-height: 0; margin-top: -22px; border-radius: 50%; background: var(--violet); box-shadow: var(--glow); }
+.flip { margin: 6px; transform: rotate(180deg); } /* 18x12 glyph in a 24px box */
+
+/* The Figma file has no desktop screen: same components, two columns. */
+@media (min-width: 700px) {
+  .list-rows, .items { grid-template-columns: 1fr 1fr; align-items: start; }
+  .stack { max-width: 420px; margin: 0 auto; }
+}
