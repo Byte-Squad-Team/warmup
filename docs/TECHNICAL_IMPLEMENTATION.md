@@ -39,7 +39,7 @@ The stack, endpoints and status codes follow the design unchanged. The screens n
 | Unknown email at login | A dummy hash is still verified | Keeps response time from revealing which emails exist |
 | Session lifetime | Fixed 7 days from login, not extended by use | This is how Starlette's session middleware behaves |
 | React Router package | `react-router`, not `react-router-dom` | Version 8 is published only as `react-router` |
-| Signed-out start page | `#/` shows the Figma onboarding screen; every `#/lists` route redirects to `#/login` | The design sent `#/` to login. List data is still unreachable, but the design's test "Open the app while logged out" now shows the welcome screen first |
+| Signed-out start page | `#/` shows the Figma onboarding screen; every `#/lists` route redirects to `#/login` | Confirmed by the team. This replaces the design's login-first start; list data is still unreachable when signed out |
 | List screens | One overview plus one screen per list, not all lists on one page | Matches the Figma home and task screens |
 | Health check | `GET /api/health` added | Lets Railway confirm a deployment before switching to it |
 | API tests | A small local `test_api.py` | Repeats the cross-user check on every change; running it in CI stays a stretch goal |
@@ -612,7 +612,7 @@ All six must print 404. Log B out and run it again: all six must print 401. Refr
 
 - Both isolation runs give the expected codes and A's data is unchanged.
 - No sideways page scrolling at 360 px, and every control works by touch. The In Progress row and filter chips scroll sideways by design.
-- Every row of the design's test plan passes on the live URL.
+- Every row of the design's test plan passes on the live URL, with one change: opening the app while logged out shows the welcome screen, and opening `#/lists` shows login. The API still returns 401.
 
 ### Phase 7: Documentation and submission
 
